@@ -13,6 +13,6 @@ struct AppWidgetBundle: WidgetBundle {
     var body: some Widget {
         RowWidget()
         GridWidget()
-        WidgetControl()
+        AppWidgetControl()
     }
 }
