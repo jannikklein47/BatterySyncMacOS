@@ -16,4 +16,6 @@ struct Globals {
     static var UUID_KEY = "uuid"
     static var DEVICE_LIST_KEY = "deviceList"
     static var OWN_DEVICE_KEY = "ownDevice"
+    //static var SUITENAME = "group.BatterySync.MacOS"
+    static var SUITENAME = "group.BatterySync.MacOS"
 }

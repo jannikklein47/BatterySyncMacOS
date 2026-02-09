@@ -165,7 +165,7 @@ struct InactiveDeviceEntryView : View {
 
 
 func loadDevices() -> [Device] {
-    if let userDefaults = UserDefaults(suiteName: "group.BatterySync.MacOS") {
+    if let userDefaults = UserDefaults(suiteName: Globals.SUITENAME) {
         if let data = userDefaults.string(forKey: "deviceList") {
 
             if let decoded = try? JSONDecoder().decode([Device].self, from: data.data(using: .utf8)!) {

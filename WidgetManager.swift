@@ -13,7 +13,7 @@ class WidgetManager {
     
     /// Set a new device list  in the userDefaults and reload the widgets
     func sendUpdateToAllWidgets(jsonString: String) {
-        if let userDefaults = UserDefaults(suiteName: "group.BatterySync.MacOS") {
+        if let userDefaults = UserDefaults(suiteName: Globals.SUITENAME) {
             print("Saving device list for widgets...")
             userDefaults.set(jsonString, forKey: Globals.DEVICE_LIST_KEY)
             WidgetCenter.shared.reloadAllTimelines()
@@ -22,7 +22,7 @@ class WidgetManager {
     
     /// Set this macbooks batterty information in the userDefaults and reload the widgets
     func sendOwnBatteryUpdateToAllWidgets(jsonString: String) {
-        if let userDefaults = UserDefaults(suiteName: "group.BatterySync.MacOS") {
+        if let userDefaults = UserDefaults(suiteName: Globals.SUITENAME) {
             userDefaults.set(jsonString, forKey: Globals.OWN_DEVICE_KEY)
             WidgetCenter.shared.reloadAllTimelines()
         }

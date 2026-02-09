@@ -59,7 +59,7 @@ class AppStateManager: ObservableObject {
     
     // Initial networking checks
     func performInitialCheck() {
-        if let userDefaults = UserDefaults(suiteName: "group.BatterySync.MacOS") {
+        if let userDefaults = UserDefaults(suiteName: Globals.SUITENAME) {
             if let token = userDefaults.string(forKey: "accessToken") {
                 // We have an access token. check its validity
                 Networking.shared.checkAccess(token, onSuccess: { un in
@@ -139,7 +139,7 @@ class AppStateManager: ObservableObject {
         // Try to login with given credentials
         Networking.shared.login(username, password, onSuccess: { token in
             // Login successful, got an access token
-            if let userDefaults = UserDefaults(suiteName: "group.BatterySync.MacOS") {
+            if let userDefaults = UserDefaults(suiteName: Globals.SUITENAME) {
                 userDefaults.set(token, forKey: Globals.ACCESS_TOKEN_KEY)
                 print("Set token")
                 // Getting the username
@@ -185,7 +185,7 @@ class AppStateManager: ObservableObject {
         // Try to register with given credentials
         Networking.shared.register(username, password, onSuccess: { token in
             // register successful, got an access token
-            if let userDefaults = UserDefaults(suiteName: "group.BatterySync.MacOS") {
+            if let userDefaults = UserDefaults(suiteName: Globals.SUITENAME) {
                 userDefaults.set(token, forKey: Globals.ACCESS_TOKEN_KEY)
                 // Getting the username
                 Networking.shared.checkAccess(token, onSuccess: { un in
@@ -221,7 +221,7 @@ class AppStateManager: ObservableObject {
     }
     
     func renameDevice(newName: String, onSuccess: @escaping () -> Void, onFail: @escaping (String) -> Void) {
-        if let userDefaults = UserDefaults(suiteName: "group.BatterySync.MacOS") {
+        if let userDefaults = UserDefaults(suiteName: Globals.SUITENAME) {
             if let token = userDefaults.string(forKey: Globals.ACCESS_TOKEN_KEY) {
                 if let uuid = userDefaults.string(forKey: Globals.UUID_KEY) {
                     Networking.shared.renameDevice(token, uuid: uuid, newName: newName, onSuccess: { newName in
@@ -238,7 +238,7 @@ class AppStateManager: ObservableObject {
     }
     
     func registerDevice(onSuccess: @escaping () -> Void, onFail: @escaping (String) -> Void) {
-        if let userDefaults = UserDefaults(suiteName: "group.BatterySync.MacOS") {
+        if let userDefaults = UserDefaults(suiteName: Globals.SUITENAME) {
             if let token = userDefaults.string(forKey: Globals.ACCESS_TOKEN_KEY) {
                 let batteryStatus = BatteryManager.shared.getBatteryStatus()
                 Networking.shared.registerDevice(token, battery: batteryStatus.level ?? 0.0, onSuccess: { uuid in
@@ -249,8 +249,10 @@ class AppStateManager: ObservableObject {
                             onSuccess()
                         }
                     }, onFail: { err in
-                        self.displayName = "Unbekannt"
-                        onSuccess()
+                        DispatchQueue.main.async {
+                            self.displayName = "Unbekannt"
+                            onSuccess()
+                        }
                     })
                 }, onFail: { err in
                     onFail(err)
@@ -265,7 +267,7 @@ class AppStateManager: ObservableObject {
     
     func refresh() {
         
-            if let userDefaults = UserDefaults(suiteName: "group.BatterySync.MacOS") {
+            if let userDefaults = UserDefaults(suiteName: Globals.SUITENAME) {
                 if let token = userDefaults.string(forKey: "accessToken") {
                     // We have an access token. check its validity
                     Networking.shared.checkAccess(token, onSuccess: { un in
@@ -339,7 +341,7 @@ class AppStateManager: ObservableObject {
     }
     
     func refreshDevices() {
-        if let userDefaults = UserDefaults(suiteName: "group.BatterySync.MacOS") {
+        if let userDefaults = UserDefaults(suiteName: Globals.SUITENAME) {
             if let token = userDefaults.string(forKey: "accessToken") {
                 // first step: load the device list
                 Networking.shared.getDeviceList(token, onSuccess: { dl in
@@ -364,7 +366,7 @@ class AppStateManager: ObservableObject {
     
     func checkOtpCreatable(id: Int) {
         print("Check OTP creatable for id \(id)...")
-        if let userDefaults = UserDefaults(suiteName: "group.BatterySync.MacOS") {
+        if let userDefaults = UserDefaults(suiteName: Globals.SUITENAME) {
             if let token = userDefaults.string(forKey: Globals.ACCESS_TOKEN_KEY) {
                 Networking.shared.checkOtpCreatable(token, id, onSuccess: { canCreate in
                     print("Request succeeded")
@@ -390,7 +392,7 @@ class AppStateManager: ObservableObject {
     }
     
     func sendOTPToDevice(id: Int, onSuccess: @escaping () -> Void) {
-        if let userDefaults = UserDefaults(suiteName: "group.BatterySync.MacOS") {
+        if let userDefaults = UserDefaults(suiteName: Globals.SUITENAME) {
             if let token = userDefaults.string(forKey: Globals.ACCESS_TOKEN_KEY) {
                 Networking.shared.sendOTPToDevice(token, id, onSuccess: {
                     print("Request succeeded")
@@ -403,7 +405,7 @@ class AppStateManager: ObservableObject {
     }
     
     func confirmOTP(id: Int, otp: String, onSuccess: @escaping () -> Void, onFail: @escaping (String) -> Void) {
-        if let userDefaults = UserDefaults(suiteName: "group.BatterySync.MacOS") {
+        if let userDefaults = UserDefaults(suiteName: Globals.SUITENAME) {
             if let token = userDefaults.string(forKey: Globals.ACCESS_TOKEN_KEY) {
                 Networking.shared.confirmOTP(token, otp, id, onSuccess: { uuid in
                     print("Received new uuid.")
@@ -429,7 +431,7 @@ class AppStateManager: ObservableObject {
     }
     
     func instantLink(id: Int, onSuccess: @escaping () -> Void, onFail: @escaping (String) -> Void) {
-        if let userDefaults = UserDefaults(suiteName: "group.BatterySync.MacOS") {
+        if let userDefaults = UserDefaults(suiteName: Globals.SUITENAME) {
             if let token = userDefaults.string(forKey: Globals.ACCESS_TOKEN_KEY) {
                 Networking.shared.instantLink(token, id, onSuccess: { uuid in
                     print("Received new uuid.")
@@ -455,7 +457,7 @@ class AppStateManager: ObservableObject {
     }
     
     func logoutWithoutDelete() {
-        if let userDefaults = UserDefaults(suiteName: "group.BatterySync.MacOS") {
+        if let userDefaults = UserDefaults(suiteName: Globals.SUITENAME) {
             if let token = userDefaults.string(forKey: Globals.ACCESS_TOKEN_KEY) {
                 if let uuid = userDefaults.string(forKey: Globals.UUID_KEY) {
                     Networking.shared.logoutNoDelete(token, uuid, onSuccess: {
@@ -479,7 +481,7 @@ class AppStateManager: ObservableObject {
     }
     
     func logoutWithDelete() {
-        if let userDefaults = UserDefaults(suiteName: "group.BatterySync.MacOS") {
+        if let userDefaults = UserDefaults(suiteName: Globals.SUITENAME) {
             if let token = userDefaults.string(forKey: Globals.ACCESS_TOKEN_KEY) {
                 if let uuid = userDefaults.string(forKey: Globals.UUID_KEY) {
                     Networking.shared.logoutWithDelete(token, uuid, onSuccess: {
@@ -503,7 +505,7 @@ class AppStateManager: ObservableObject {
     }
     
     func logoutNoAction() {
-        if let userDefaults = UserDefaults(suiteName: "group.BatterySync.MacOS") {
+        if let userDefaults = UserDefaults(suiteName: Globals.SUITENAME) {
             userDefaults.removeObject(forKey: Globals.ACCESS_TOKEN_KEY)
             self.username = nil
             self.deviceList = []

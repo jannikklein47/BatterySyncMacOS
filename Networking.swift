@@ -548,6 +548,8 @@ struct Networking {
             
             if (httpResponse.statusCode == 200) {
                 onSuccess()
+            } else if (httpResponse.statusCode == 401) {
+                onSuccess()
             } else {
                 onFail("Status code \(httpResponse.statusCode)")
                 return
